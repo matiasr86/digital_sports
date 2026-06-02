@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Propuesta Digital Sport — devcode73</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      font-size: 10.5pt;
+      color: #1a1a2e;
+      background: white;
+      line-height: 1.55;
+    }
+
+    :root {
+      --orange: #e8692a;
+      --navy:   #1a2744;
+      --light:  #f5f7fa;
+      --border: #dde3ed;
+      --muted:  #64748b;
+    }
+
+    /* ── Páginas ── */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 11mm 14mm;
+      margin: 0 auto;
+      position: relative;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+    }
+    .page:last-child { page-break-after: avoid; }
+
+    /* ══ PORTADA ══ */
+    .cover {
+      background: var(--navy);
+      color: white;
+      justify-content: space-between;
+    }
+
+    .cover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cover-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cover-logo img {
+      height: 40px;
+      width: auto;
+    }
+    .cover-logo-text {
+      font-size: 20pt;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: white;
+    }
+    .cover-logo-text span { color: var(--orange); }
+
+    .cover-for {
+      text-align: right;
+    }
+    .cover-for-label {
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      display: block;
+      margin-bottom: 3px;
+    }
+    .cover-for-name {
+      font-size: 13pt;
+      font-weight: 800;
+      color: white;
+    }
+    .cover-for-date {
+      font-size: 8.5pt;
+      color: rgba(255,255,255,0.4);
+      margin-top: 2px;
+    }
+
+    .cover-hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10mm 0 6mm;
+    }
+    .cover-eyebrow {
+      display: inline-block;
+      background: rgba(232,105,42,0.2);
+      color: var(--orange);
+      border: 1px solid rgba(232,105,42,0.35);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+    .cover-title {
+      font-size: 30pt;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .cover-title span { color: var(--orange); }
+    .cover-subtitle {
+      font-size: 11pt;
+      color: rgba(255,255,255,0.6);
+      max-width: 130mm;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .cover-opp-label {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    .cover-opp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .cover-opp-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-left: 3px solid var(--orange);
+      border-radius: 0 8px 8px 0;
+      padding: 9px 12px;
+    }
+    .cover-opp-item-title {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 2px;
+    }
+    .cover-opp-item-desc {
+      font-size: 7.5pt;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.4;
+    }
+
+    .cover-footer {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8pt;
+      color: rgba(255,255,255,0.35);
+    }
+    .cover-footer a { color: rgba(255,255,255,0.45); text-decoration: none; }
+
+    /* ══ HEADER PÁGINAS INTERNAS ══ */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--navy);
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+    .page-header-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .page-header-brand img {
+      height: 22px;
+      width: auto;
+    }
+    .page-header-brand-text {
+      font-size: 11pt;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+    .page-header-brand-text span { color: var(--orange); }
+    .page-header-section {
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--orange);
+    }
+
+    .page-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.5pt;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* ── Títulos de sección ── */
+    .section-title {
+      font-size: 16pt;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      margin-bottom: 4px;
+      line-height: 1.1;
+    }
+    .section-title span { color: var(--orange); }
+    .section-subtitle {
+      font-size: 9.5pt;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* ── Oportunidades ── */
+    .opp-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .opp-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--navy);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+    }
+    .opp-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opp-title {
+      font-size: 9.5pt;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+    .opp-desc {
+      font-size: 8.5pt;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    /* ── Soluciones ── */
+    .sol-card {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .sol-card.featured {
+      border-color: var(--orange);
+      border-width: 1.5px;
+    }
+    .sol-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px 8px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+    }
+    .sol-card.featured .sol-header {
+      background: #fff8f5;
+      border-bottom-color: rgba(232,105,42,0.25);
+    }
+    .sol-letter {
+      width: 28px; height: 28px;
+      background: var(--navy);
+      color: white;
+      border-radius: 7px;
+      font-size: 11pt;
+      font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .sol-card.featured .sol-letter {
+      background: var(--orange);
+    }
+    .sol-header-mid { flex: 1; }
+    .sol-name {
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 5px;
+    }
+    .sol-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 7pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.04em;
+    }
+    .badge-navy  { background: rgba(26,39,68,0.08); color: var(--navy); }
+    .badge-orange{ background: rgba(232,105,42,0.12); color: var(--orange); }
+    .badge-rec   { background: var(--orange); color: white; font-size: 6.5pt; letter-spacing: 0.07em; text-transform: uppercase; }
+    .sol-body {
+      padding: 10px 14px;
+      font-size: 8.5pt;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    /* ── Tabla chatbot comparativa ── */
+    .chatbot-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 8px 0 12px;
+      font-size: 8pt;
+    }
+    .chatbot-table thead tr { background: var(--navy); }
+    .chatbot-table thead th {
+      color: rgba(255,255,255,0.65);
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    .chatbot-table thead th:first-child { color: white; }
+    .chatbot-table tbody tr:nth-child(odd) { background: white; }
+    .chatbot-table tbody tr:nth-child(even) { background: var(--light); }
+    .chatbot-table td {
+      padding: 7px 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    .chatbot-table td:first-child { font-weight: 700; color: var(--navy); }
+    .chatbot-table td.no  { color: #ef4444; font-weight: 700; }
+    .chatbot-table td.yes { color: #16a34a; font-weight: 700; }
+
+    /* ── Tabla comparativa ── */
+    .comp-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .comp-table thead tr { background: var(--navy); }
+    .comp-table thead th {
+      color: rgba(255,255,255,0.65);
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .comp-table thead th:first-child { color: white; }
+    .comp-table tbody tr { background: white; }
+    .comp-table tbody tr:nth-child(even) { background: var(--light); }
+    .comp-table tbody tr.row-featured { background: #fff8f5; }
+    .comp-table td {
+      padding: 9px 12px;
+      font-size: 8.5pt;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    .comp-table td:first-child { font-weight: 700; color: var(--navy); }
+
+    .pill {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 20px;
+      font-size: 7.5pt;
+      font-weight: 700;
+    }
+    .pill-green  { background: #dcfce7; color: #166534; }
+    .pill-blue   { background: #dbeafe; color: #1e40af; }
+    .pill-amber  { background: #fef3c7; color: #92400e; }
+
+    /* ── Tech stack ── */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tech-card {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .tech-name {
+      font-size: 9.5pt;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+    .tech-desc {
+      font-size: 8pt;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* ── CTA final ── */
+    .cta-box {
+      background: var(--navy);
+      border-radius: 10px;
+      padding: 18px 22px;
+      color: white;
+      margin-bottom: 14px;
+    }
+    .cta-label {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+    .cta-title {
+      font-size: 14pt;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: white;
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+    .cta-title span { color: var(--orange); }
+    .cta-body {
+      font-size: 9pt;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+      max-width: 140mm;
+      margin-bottom: 14px;
+    }
+    .cta-body strong { color: white; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .contact-label {
+      font-size: 7pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 4px;
+    }
+    .contact-value {
+      font-size: 9pt;
+      font-weight: 700;
+      color: white;
+    }
+
+    /* ── Highlight box ── */
+    .highlight-box {
+      background: rgba(232,105,42,0.08);
+      border: 1px solid rgba(232,105,42,0.25);
+      border-left: 3px solid var(--orange);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+    .highlight-box-title {
+      font-size: 8.5pt;
+      font-weight: 800;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+    .highlight-box p {
+      font-size: 8.5pt;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .highlight-box strong { color: var(--navy); }
+
+    /* ── Print ── */
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .page { margin: 0; min-height: 297mm; }
+      @page { size: A4; margin: 0; }
+    }
+    @media screen {
+      body { background: #e5e7eb; padding: 20px 0; }
+      .page {
+        box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+        margin-bottom: 20px;
+        border-radius: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     PÁGINA 1 — PORTADA
+══════════════════════════════════════════════ -->
+<div class="page cover">
+
+  <div class="cover-header">
+    <div class="cover-logo">
+      <img src="../../recursos/devcode73.png" alt="devcode73">
+    </div>
+    <div class="cover-for">
+      <span class="cover-for-label">Presentado a</span>
+      <div class="cover-for-name">Digital Sport</div>
+    </div>
+  </div>
+
+  <div class="cover-hero">
+    <div class="cover-eyebrow">Propuesta Comercial</div>
+    <div class="cover-title">
+      Automatización<br>e <span>Inteligencia Artificial</span><br>para Digital Sport
+    </div>
+    <div class="cover-subtitle">
+      Identificamos oportunidades concretas en la operación digital de Digital Sport donde la automatización y los agentes IA pueden mejorar la experiencia de compra, reducir la carga en el equipo de atención al cliente y guiar a cada usuario hacia el producto correcto.
+    </div>
+
+    <div class="cover-opp-label">3 oportunidades detectadas</div>
+    <div class="cover-opp-grid">
+      <div class="cover-opp-item">
+        <div class="cover-opp-item-title">🤖 Chatbot actual sin inteligencia real</div>
+        <div class="cover-opp-item-desc">Menús fijos que no entienden lenguaje natural ni resuelven consultas reales.</div>
+      </div>
+      <div class="cover-opp-item">
+        <div class="cover-opp-item-title">📦 Pedidos sin notificaciones proactivas</div>
+        <div class="cover-opp-item-desc">El cliente entra a Andreani a consultar en vez de recibir actualizaciones automáticas.</div>
+      </div>
+      <div class="cover-opp-item">
+        <div class="cover-opp-item-title">🏷️ Catálogo de 200+ marcas sin guía inteligente</div>
+        <div class="cover-opp-item-desc">El usuario se pierde entre miles de SKUs sin un asistente que lo lleve al producto correcto en segundos.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <span>devcode73 · Automatización e IA</span>
+    <a href="https://www.devcode73.com.ar">devcode73.com.ar</a>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PÁGINA 2 — DIAGNÓSTICO + SOLUCIONES A y B
+══════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="page-header">
+    <div class="page-header-brand">
+      <img src="../../recursos/devcode73.png" alt="devcode73">
+    </div>
+    <div class="page-header-section">Diagnóstico y Soluciones</div>
+  </div>
+
+  <div class="section-title">¿Dónde está <span>la oportunidad</span>?</div>
+  <div class="section-subtitle">Digital Sport tiene el volumen, las marcas y la infraestructura. La próxima palanca de crecimiento está en la experiencia de compra y post-venta: el producto y las marcas ya están.</div>
+
+  <div class="opp-grid">
+    <div class="opp-card">
+      <div class="opp-icon">🤖</div>
+      <div>
+        <div class="opp-title">El chatbot existe, pero falla en resolver</div>
+        <div class="opp-desc">Digital Sport ya tiene un asistente virtual en su sitio con 4 opciones de menú fijas. El problema: no entiende lenguaje natural, no consulta el estado real de un pedido, no recuerda el contexto y frustra al usuario cuando su consulta no encaja en ninguna opción. En la práctica genera la misma carga al equipo humano porque no resuelve: solo clasifica.</div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-icon">📦</div>
+      <div>
+        <div class="opp-title">Sin notificaciones de estado de pedido</div>
+        <div class="opp-desc">Los envíos viajan con Andreani, pero el cliente tiene que entrar manualmente a consultar el tracking. No hay mensajes de "tu pedido salió" ni "lo entregamos hoy". El resultado es un volumen constante de consultas evitables y una experiencia de compra que se siente incompleta.</div>
+      </div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-icon">🏷️</div>
+      <div>
+        <div class="opp-title">Catálogo de 200+ marcas sin asistente de compra</div>
+        <div class="opp-desc">Con miles de SKUs entre calzado, indumentaria y accesorios para múltiples deportes, el usuario promedio se pierde navegando por filtros. No hay un asistente que pregunte "¿qué deporte practicás?" y lleve al producto correcto en 30 segundos, lo que genera abandono por saturación de opciones.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:4px">Soluciones <span>propuestas</span></div>
+  <div class="section-subtitle">2 soluciones concretas, con tecnología probada y ROI medible desde el primer mes.</div>
+
+  <!-- SOLUCIÓN A — DESTACADA -->
+  <div class="sol-card featured">
+    <div class="sol-header">
+      <div class="sol-letter">A</div>
+      <div class="sol-header-mid">
+        <div class="sol-name">Agente IA de Atención al Cliente — reemplazo del chatbot actual</div>
+        <div class="sol-badges">
+          <span class="badge badge-orange">Impacto: Muy Alto</span>
+          <span class="badge badge-navy">4–6 semanas</span>
+          <span class="badge badge-rec">⭐ Recomendado para empezar</span>
+        </div>
+      </div>
+    </div>
+    <div class="sol-body">
+      Reemplazar el chatbot de menús fijos por un <strong>agente conversacional con IA</strong> que entiende lenguaje natural, consulta el estado real de pedidos vía API Andreani, guía al usuario hasta el producto correcto y resuelve el 70–80% de las consultas sin intervención humana. Se integra en el mismo widget del sitio web sin cambiar la experiencia visual del cliente. En la página siguiente se detalla la comparativa completa de capacidades versus el chatbot actual.
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>devcode73 — Propuesta Digital Sport</span>
+    <span>Página 2 de 5</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PÁGINA 3 — TABLA CHATBOT + SOLUCIÓN B + COMPARATIVA
+══════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="page-header">
+    <div class="page-header-brand">
+      <img src="../../recursos/devcode73.png" alt="devcode73">
+    </div>
+    <div class="page-header-section">Solución A · Solución B · Comparativa</div>
+  </div>
+
+  <!-- TABLA CHATBOT (continuación Solución A) -->
+  <div style="font-size:7.5pt; font-weight:700; text-transform:uppercase; letter-spacing:0.09em; color:var(--orange); margin-bottom:6px;">Solución A — Capacidades comparadas vs. chatbot actual</div>
+  <table class="chatbot-table" style="margin-bottom:14px">
+    <thead>
+      <tr>
+        <th>Capacidad</th>
+        <th>Chatbot actual</th>
+        <th>Agente IA devcode73</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Entiende lenguaje natural</td>
+        <td class="no">✗ No</td>
+        <td class="yes">✓ Sí</td>
+      </tr>
+      <tr>
+        <td>Consulta estado del pedido en tiempo real</td>
+        <td class="no">✗ No</td>
+        <td class="yes">✓ Sí, vía API Andreani</td>
+      </tr>
+      <tr>
+        <td>Recomienda productos por deporte / talla / presupuesto</td>
+        <td class="no">✗ No</td>
+        <td class="yes">✓ Sí — como tener un vendedor 24/7</td>
+      </tr>
+      <tr>
+        <td>Informa disponibilidad de stock de un producto</td>
+        <td class="no">✗ No</td>
+        <td class="yes">✓ Sí, conectado al catálogo</td>
+      </tr>
+      <tr>
+        <td>Recuerda el contexto de la conversación</td>
+        <td class="no">✗ No</td>
+        <td class="yes">✓ Sí</td>
+      </tr>
+      <tr>
+        <td>Disponible 24/7</td>
+        <td class="yes">✓ Sí</td>
+        <td class="yes">✓ Sí</td>
+      </tr>
+      <tr style="background:#eef2f8;">
+        <td colspan="3" style="padding:4px 12px; font-size:6.5pt; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:0.07em;">🔒 Seguridad</td>
+      </tr>
+      <tr>
+        <td>Protección contra manipulación del agente</td>
+        <td class="no">✗ Sin protección</td>
+        <td class="yes">✓ Detección de prompt injection</td>
+      </tr>
+      <tr>
+        <td>Control de abuso por usuario</td>
+        <td class="no">✗ Sin límite</td>
+        <td class="yes">✓ Rate limiting por hora y día</td>
+      </tr>
+      <tr>
+        <td>Privacidad entre conversaciones</td>
+        <td class="no">✗ Sin aislamiento</td>
+        <td class="yes">✓ Sesiones 100% aisladas</td>
+      </tr>
+      <tr>
+        <td>Confidencialidad de datos</td>
+        <td class="no">✗ Sin garantía</td>
+        <td class="yes">✓ Datos nunca usados para entrenar IA</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SOLUCIÓN B -->
+  <div class="sol-card" style="margin-bottom:14px">
+    <div class="sol-header">
+      <div class="sol-letter">B</div>
+      <div class="sol-header-mid">
+        <div class="sol-name">Notificaciones Proactivas de Pedido por WhatsApp</div>
+        <div class="sol-badges">
+          <span class="badge badge-navy">Impacto: Alto</span>
+          <span class="badge badge-navy">2–3 semanas</span>
+        </div>
+      </div>
+    </div>
+    <div class="sol-body">
+      Automatización que notifica al comprador en cada etapa clave del pedido, <strong>sin que tenga que consultar nada</strong>. El cliente recibe en WhatsApp: confirmación de compra → pedido despachado con tracking → "llega hoy entre 14 y 18hs" → intento fallido con opción de reagendar → confirmación de entrega con pedido de reseña. Reduce las consultas de "¿cuándo llega mi pedido?" antes de que sucedan y mejora el rating público en reseñas.
+    </div>
+  </div>
+
+  <!-- TABLA COMPARATIVA -->
+  <div class="section-title" style="margin-top:4px; font-size:13pt">Comparativa de <span>soluciones</span></div>
+
+  <table class="comp-table" style="margin-top:8px">
+    <thead>
+      <tr>
+        <th>Solución</th>
+        <th>Impacto principal</th>
+        <th>Time to market</th>
+        <th>ROI estimado</th>
+        <th>Complejidad</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="row-featured">
+        <td>A — Agente IA ⭐</td>
+        <td><span class="pill pill-green">Atención + recomendación + stock</span></td>
+        <td>4–6 semanas</td>
+        <td><span class="pill pill-green">Muy alto</span></td>
+        <td><span class="pill pill-blue">Media</span></td>
+      </tr>
+      <tr>
+        <td>B — Notif. WhatsApp</td>
+        <td><span class="pill pill-green">Post-venta proactiva</span></td>
+        <td><strong>2–3 semanas</strong></td>
+        <td><span class="pill pill-green">Alto</span></td>
+        <td><span class="pill pill-green">Baja</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-footer">
+    <span>devcode73 — Propuesta Digital Sport</span>
+    <span>Página 3 de 5</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PÁGINA 4 — STACK + CTA
+══════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="page-header">
+    <div class="page-header-brand">
+      <img src="../../recursos/devcode73.png" alt="devcode73">
+    </div>
+    <div class="page-header-section">Stack · Próximos pasos</div>
+  </div>
+
+  <!-- TECH STACK -->
+  <div class="section-title" style="font-size:13pt; margin-bottom:6px">Stack <span>tecnológico</span></div>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <div class="tech-name">Claude API (Anthropic)</div>
+      <div class="tech-desc">Motor de IA conversacional con comprensión avanzada del español. Entiende contexto, gestiona reclamos, recomienda productos y genera respuestas naturales.</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-name">n8n</div>
+      <div class="tech-desc">Orquestación visual de flujos y automatizaciones. Conecta el ecommerce de Digital Sport, la API de Andreani y WhatsApp Business en un solo sistema.</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-name">WhatsApp Business API</div>
+      <div class="tech-desc">Canal principal en Argentina. Tasa de lectura >95%. Ideal para notificaciones proactivas de pedido y atención conversacional fuera del sitio.</div>
+    </div>
+    <div class="tech-card">
+      <div class="tech-name">API Andreani + Webchat</div>
+      <div class="tech-desc">Integración con el operador logístico actual para tracking en tiempo real. El webchat reemplaza el widget existente con la misma UX visual.</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-box">
+    <div class="cta-label">Próximo paso</div>
+    <div class="cta-title">Empezamos reemplazando<br>el chatbot en <span>4 a 6 semanas</span></div>
+    <div class="cta-body">
+      Recomendamos arrancar con la <strong>Solución A</strong> (agente IA en el chat del sitio) porque el impacto es inmediato y visible para los clientes que hoy usan el chatbot actual — ahora resuelve, recomienda productos e informa stock en tiempo real. En paralelo incorporamos <strong>Notificaciones WhatsApp</strong> sobre la misma infraestructura. Sin rediseño, sin cambios de plataforma.
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-label">Web</div>
+        <div class="contact-value">devcode73.com.ar/contactus</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-label">WhatsApp</div>
+        <div class="contact-value">341 571-1147</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-label">Instagram</div>
+        <div class="contact-value">@adm.devcode73</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <div class="highlight-box-title">Reunión de diagnóstico sin costo</div>
+    <p>20 minutos para entender la situación actual y definir qué tiene más sentido implementar primero. Sin contrato previo. <strong><a href="https://www.devcode73.com.ar/contactus" style="color:var(--orange)">devcode73.com.ar/contactus</a></strong></p>
+  </div>
+
+  <div class="page-footer">
+    <span>devcode73 — Propuesta Digital Sport · Abril 2026</span>
+    <span>Página 4 de 5</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PÁGINA 5 — SEGURIDAD Y CONFIDENCIALIDAD
+══════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="page-header">
+    <div class="page-header-brand">
+      <img src="../../recursos/devcode73.png" alt="devcode73">
+    </div>
+    <div class="page-header-section">Seguridad · Confidencialidad</div>
+  </div>
+
+  <div class="section-title">Seguridad <span>de nivel empresarial</span></div>
+  <div class="section-subtitle">Cada agente IA que implementamos incluye 10 capas de protección activa — no como opción extra, sino como estándar en todos los proyectos.</div>
+
+  <div class="highlight-box" style="margin-bottom:12px">
+    <div class="highlight-box-title">🔒 La confidencialidad de la información está garantizada</div>
+    <p>Los datos de Digital Sport y de sus clientes finales <strong>nunca son utilizados para entrenar modelos de IA</strong>. Anthropic (Claude) procesa los mensajes en tránsito sin retención de datos. Para operaciones que involucran datos personales de compradores argentinos, el diseño cumple la <strong>Ley 25.326 de Protección de Datos Personales</strong>.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:12px;">
+
+    <div style="background:var(--light); border:1px solid var(--border); border-left:3px solid var(--orange); border-radius:0 8px 8px 0; padding:9px 12px;">
+      <div style="font-size:8.5pt; font-weight:800; color:var(--navy); margin-bottom:3px;">1 · Rate Limiting — doble capa</div>
+      <div style="font-size:7.5pt; color:#334155; line-height:1.45;">Límite de 30 mensajes por hora y 100 por día por usuario. Previene abusos, consumo descontrolado de tokens y ataques automatizados, sin afectar al comprador legítimo.</div>
+    </div>
+
+    <div style="background:var(--light); border:1px solid var(--border); border-left:3px solid var(--orange); border-radius:0 8px 8px 0; padding:9px 12px;">
+      <div style="font-size:8.5pt; font-weight:800; color:var(--navy); margin-bottom:3px;">2 · Detección de Prompt Injection</div>
+      <div style="font-size:7.5pt; color:#334155; line-height:1.45;">Nodo de detección activo antes del agente IA. Bloquea intentos de manipular las instrucciones del sistema o extraer información interna, sin que el mensaje llegue al modelo de IA.</div>
+    </div>
+
+    <div style="background:var(--light); border:1px solid var(--border); border-left:3px solid var(--orange); border-radius:0 8px 8px 0; padding:9px 12px;">
+      <div style="font-size:8.5pt; font-weight:800; color:var(--navy); margin-bottom:3px;">3 · Instrucciones Anti-Manipulación</div>
+      <div style="font-size:7.5pt; color:#334155; line-height:1.45;">Bloque de seguridad en el system prompt del agente. Rechaza intentos de cambio de rol, jailbreak o extracción de instrucciones internas, aunque se formulen como preguntas o roleplay.</div>
+    </div>
+
+    <div style="background:var(--light); border:1px solid var(--border); border-left:3px solid var(--orange); border-radius:0 8px 8px 0; padding:9px 12px;">
+      <div style="font-size:8.5pt; font-weight:800; color:var(--navy); margin-bottom:3px;">4 · Sesiones Aisladas por Usuario</div>
+      <div style="font-size:7.5pt; color:#334155; line-height:1.45;">Cada conversación tiene un Session ID único obligatorio generado en el frontend. Elimina el riesgo de que dos compradores distintos compartan historial o datos de pedido.</div>
+    </div>
+
+    <div style="background:var(--light); border:1px solid var(--border); border-left:3px solid var(--orange); border-radius:0 8px 8px 0; padding:9px 12px;">
+      <div style="font-size:8.5pt; font-weight:800; color:var(--navy); margin-bottom:3px;">5 · Validación de Longitud de Input</div>
+      <div style="font-size:7.5pt; color:#334155; line-height:1.45;">Los mensajes se truncan a 500 caracteres antes de procesarse. Previene ataques de contexto largo e inyecciones ocultas en textos extensos enviados por usuarios malintencionados.</div>
+    </div>
+
+    <div style="background:var(--light); border:1px solid var(--border); border-left:3px solid var(--orange); border-radius:0 8px 8px 0; padding:9px 12px;">
+      <div style="font-size:8.5pt; font-weight:800; color:var(--navy); margin-bottom:3px;">6 · Autenticación de Webhook Estricta</div>
+      <div style="font-size:7.5pt; color:#334155; line-height:1.45;">Token secreto con validación estricta en cada solicitud entrante al chat web. Es imposible enviar mensajes al agente sin autenticarse correctamente, protegiendo el endpoint de accesos no autorizados.</div>
+    </div>
+
+    <div style="background:var(--light); border:1px solid var(--border); border-left:3px solid var(--orange); border-radius:0 8px 8px 0; padding:9px 12px;">
+      <div style="font-size:8.5pt; font-weight:800; color:var(--navy); margin-bottom:3px;">7 · Detección de Bots Automáticos</div>
+      <div style="font-size:7.5pt; color:#334155; line-height:1.45;">Honeypot field invisible en el chat web del ecommerce. Los bots lo completan automáticamente y son bloqueados antes de consumir recursos, sin impacto en la experiencia del comprador real.</div>
+    </div>
+
+    <div style="background:var(--light); border:1px solid var(--border); border-left:3px solid var(--orange); border-radius:0 8px 8px 0; padding:9px 12px;">
+      <div style="font-size:8.5pt; font-weight:800; color:var(--navy); margin-bottom:3px;">8 · Credenciales Encriptadas</div>
+      <div style="font-size:7.5pt; color:#334155; line-height:1.45;">API keys y tokens en el credential store de n8n, nunca en el código ni en los workflows exportados. Cada credencial tiene el scope mínimo necesario para operar.</div>
+    </div>
+
+    <div style="background:var(--light); border:1px solid var(--border); border-left:3px solid var(--orange); border-radius:0 8px 8px 0; padding:9px 12px;">
+      <div style="font-size:8.5pt; font-weight:800; color:var(--navy); margin-bottom:3px;">9 · Limpieza Programada de Historial</div>
+      <div style="font-size:7.5pt; color:#334155; line-height:1.45;">Workflow automático semanal que elimina conversaciones con más de 90 días. El historial de chats de compradores no se acumula indefinidamente. Política ajustable según los requisitos del negocio.</div>
+    </div>
+
+    <div style="background:var(--light); border:1px solid var(--border); border-left:3px solid var(--orange); border-radius:0 8px 8px 0; padding:9px 12px;">
+      <div style="font-size:8.5pt; font-weight:800; color:var(--navy); margin-bottom:3px;">10 · Cumplimiento Ley 25.326</div>
+      <div style="font-size:7.5pt; color:#334155; line-height:1.45;">Para operaciones que procesan datos personales de compradores argentinos, el diseño del agente contempla los requisitos de la Ley de Protección de Datos Personales vigente en Argentina.</div>
+    </div>
+
+  </div>
+
+  <div style="background:var(--navy); border-radius:8px; padding:13px 16px; display:flex; gap:14px; align-items:flex-start;">
+    <div style="font-size:22px; flex-shrink:0;">🛡️</div>
+    <div>
+      <div style="font-size:9pt; font-weight:800; color:white; margin-bottom:4px;">Los datos de tus clientes son exclusivamente tuyos</div>
+      <div style="font-size:8pt; color:rgba(255,255,255,0.72); line-height:1.55;">El proveedor de IA que utilizamos — Anthropic (Claude) — <strong style="color:white">no entrena sus modelos con los datos enviados por API</strong>. Las conversaciones del agente no se usan para mejorar modelos de terceros. La información de Digital Sport — catálogo, pedidos, clientes — solo se procesa en tiempo real para responder consultas y no se almacena fuera de la infraestructura acordada.</div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>devcode73 — Propuesta Digital Sport · Abril 2026</span>
+    <span>Página 5 de 5</span>
+  </div>
+</div>
+
+</body>
+</html>
